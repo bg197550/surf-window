@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-12-12T11:49:00.400Z",
+  "source": "NOAA National Data Buoy Center",
+  "buoys": {
+    "44013": {
+      "id": "44013",
+      "name": "Boston",
+      "short": "Boston",
+      "time": "2026-12-12T10:50:00Z",
+      "wvht_ft": 6.2,
+      "dpd": 10,
+      "apd": 5.6,
+      "mwd": 97,
+      "wtmp_f": 50,
+      "wspd_mph": 22,
+      "gst_mph": 27,
+      "wdir": 310,
+      "wind_time": "2026-12-12T11:10:00Z",
+      "swh_ft": 6.2,
+      "swp": 10,
+      "swd": "E",
+      "wwh_ft": 3.6,
+      "wwp": 3.4,
+      "wwd": "NW"
+    },
+    "44097": {
+      "id": "44097",
+      "name": "Block Island",
+      "short": "Block Island",
+      "time": "2026-12-12T11:00:00Z",
+      "wvht_ft": 6.2,
+      "dpd": 6,
+      "apd": 5.1,
+      "mwd": 278,
+      "wtmp_f": 54,
+      "swh_ft": 1.6,
+      "swp": 10,
+      "swd": "SE",
+      "wwh_ft": 5.6,
+      "wwp": 5.7,
+      "wwd": "W"
+    },
+    "44098": {
+      "id": "44098",
+      "name": "Jeffreys Ledge",
+      "short": "Jeffreys Ledge",
+      "time": "2026-12-12T11:00:00Z",
+      "wvht_ft": 6.9,
+      "dpd": 10,
+      "apd": 6.2,
+      "mwd": 93,
+      "wtmp_f": 50,
+      "swh_ft": 4.3,
+      "swp": 10,
+      "swd": "E",
+      "wwh_ft": 5.6,
+      "wwp": 9.5,
+      "wwd": "E"
+    }
+  },
+  "errors": []
+}
