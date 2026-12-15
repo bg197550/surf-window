@@ -14,7 +14,7 @@ You can add a public YouTube cam to any beach through **Add custom cam**. That c
 
 Current wind comes from the nearest NWS observation station for each beach (used by Best surf right now, the cards and beach pages) when the report is under 90 minutes old; otherwise the model wind is used and labeled as such.
 
-Measured waves come from NDBC buoys 44013 (Boston), 44098 (Jeffreys Ledge) and 44097 (Block Island). `.github/workflows/update-buoys.yml` runs `scripts/update-buoys.mjs` every 30 minutes and force-pushes a single-commit `data` branch containing `buoys.json`; the page reads it from raw.githubusercontent.com, so main history and Pages deploys aren't touched.
+Measured waves come from NDBC buoys 44013 (Boston), 44098 (Jeffreys Ledge) and 44097 (Block Island). `.github/workflows/update-buoys.yml` runs `scripts/update-buoys.mjs` on a 15-minute schedule (GitHub often delays or skips scheduled runs) and force-pushes a single-commit `data` branch containing `buoys.json`; the page reads it from raw.githubusercontent.com, so main history and Pages deploys aren't touched.
 
 `suite.css` and `suite.js` hold the shared app bar and section tabs; Weather Window loads them from this site so both stay identical. Both sites include a web app manifest and icons, so they can be added to a phone's home screen.
 
@@ -22,7 +22,7 @@ The overview's Best surf right now card picks the beach with the biggest estimat
 
 Each beach page has a NOAA NEXRAD radar loop (last 50 minutes in 5-minute frames, base reflectivity composite from the Iowa Environmental Mesonet, drawn with Leaflet on a standard OpenStreetMap basemap) and a Windy surface-wind map. No API keys.
 
-Beach surf height is an estimate calibrated to Surf Captain's reports: primary swell height × a period factor (about 0.85 at 8 s, 1.0 at 9–10 s, 1.2 at 12 s), reduced for the swell's angle to the beach; short-period wind chop adds only a little. Buoy calibration can scale it by 0.75–1.3. Add `surfFactor` to a beach to fine-tune it.
+Beach surf height is an estimate calibrated to Surf Captain's reports: primary swell height × a period factor (about 0.85 at 8 s, 1.0 at 9–10 s, 1.2 at 12 s), reduced for the swell's angle to the beach; short-period wind chop adds only a little. Below 8 s the factor eases to 0.70 at 5 s, and total wave height is blended in when swell is under 9 s. Buoy calibration can scale it by 0.75–1.4; the reading is compared with the model at the hour it was taken, at full weight to 3 h old and fading to none at 18 h. Readings over 3 h old are labelled low confidence. Add `surfFactor` to a beach to fine-tune it.
 
 The overview opens with a regional outlook for Massachusetts, New Hampshire & Southern Maine, and Rhode Island. For each region it picks the next Good daylight window in the 7-day model (or the next Fair one if there's no Good), names the beach, gives the expected surf height and wind condition (e.g. offshore 5–10 mph), and links straight to that beach's Surfline, Surf Captain, and Surf-Forecast pages to confirm. Everything is computed in the browser from free data; there are no API keys or paid services.
 
